@@ -191,7 +191,7 @@ UPLOAD()
     local FORCE="${3:-}"
 
     ARCHIVE_NAME="$(basename "$ARCHIVE")"
-    TAG_NAME="UN1CA_Kernel-$(git rev-parse --short HEAD)"
+    TAG_NAME="Kernel-$(git rev-parse --short HEAD)"
     REPO="$(git -C "$KERNEL_DIR" remote get-url origin | sed -Ee 's#.*/([^/]+/[^/]+)(\.git)?$#\1#' -e 's/^[^:]*://' -e 's/\.git//')"
 
     if ! git ls-remote --tags origin | grep -q "refs/tags/$TAG_NAME"; then
@@ -206,7 +206,7 @@ UPLOAD()
     fi
 
     if [[ "$FORCE" != "-f" ]]; then
-        if [[ "$ARCHIVE_NAME" == UN1CA_Kernel-* ]]; then
+        if [[ "$ARCHIVE_NAME" == Kernel-* ]]; then
             local VARIANT="${ARCHIVE_NAME##*-}"
             local VARIANT="${VARIANT%.tar}"
 
@@ -216,13 +216,13 @@ UPLOAD()
                 --jq "
                     .assets[].name
                     | select(
-                        startswith(\"UN1CA_Kernel-\")
+                        startswith(\"Kernel-\")
                         and endswith(env.VARIANT + \".tar\")
                     )
                 " | grep -q . && return 0
         fi
 
-        if [[ "$ARCHIVE_NAME" == UN1CA_DTBO-* ]]; then
+        if [[ "$ARCHIVE_NAME" == DTBO-* ]]; then
             local VARIANT="${ARCHIVE_NAME##*-}"
             local VARIANT="${VARIANT%.tar}"
 
@@ -232,7 +232,7 @@ UPLOAD()
                 --jq "
                     .assets[].name
                     | select(
-                        startswith(\"UN1CA_DTBO-\")
+                        startswith(\"DTBO-\")
                         and endswith(env.VARIANT + \".tar\")
                     )
                 " | grep -q . && return 0
