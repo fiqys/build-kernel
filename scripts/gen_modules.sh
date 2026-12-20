@@ -41,7 +41,7 @@ BLOCKLIST_MODULES=(
     "nhc_fragment.ko" "nhc_hop.ko" "nhc_ipv6.ko" "nhc_mobility.ko"
     "nhc_routing.ko" "nhc_udp.ko" "ieee802154_6lowpan.ko" "ieee802154.ko"
     "ieee802154_socket.ko" "mac802154.ko" "nfc.ko" "scsc_wlan.ko"
-    "cfg80211.ko" "hdm.ko"
+    "cfg80211.ko" "hdm.ko" "sec_debug_ssld_info.ko"
 )
 
 declare -A MODULE_MAP
